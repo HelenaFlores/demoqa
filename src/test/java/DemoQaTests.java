@@ -3,6 +3,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -15,18 +16,18 @@ public class DemoQaTests {
         Configuration.pageLoadStrategy = "eager";
     }
     @Test
-    void PracticFormWithAllFields() {
+    void practicFormWithAllFieldsTest() {
         open("/automation-practice-form");
         $("#firstName").setValue("Artem");
         $("#lastName").setValue("Turcanov");
         $("#userEmail").setValue("a.turcanov@mail.ru");
-        $("[for=gender-radio-3]").click();
+        $("#genterWrapper").$(byText("Other")).click();
         $("#userNumber").setValue("9283746576");
         $("#dateOfBirthInput").click();
         $("#dateOfBirthInput").pressEnter();
         $("#subjectsInput").setValue("civics").pressEnter();
-        $("[for=hobbies-checkbox-2]").click();
-        $("[for=hobbies-checkbox-3]").click();
+        $("#hobbiesWrapper").$(byText("Reading")).click();
+        $("#hobbiesWrapper").$(byText("Music")).click();
         $("#uploadPicture").uploadFromClasspath("pes2.jpg");
         $("#currentAddress").setValue("3 Kudeevski street");
         $("#react-select-3-input").setValue("NCR").pressEnter();
