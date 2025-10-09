@@ -24,7 +24,9 @@ public class DemoQaTests {
         $("#genterWrapper").$(byText("Other")).click();
         $("#userNumber").setValue("9283746576");
         $("#dateOfBirthInput").click();
-        $("#dateOfBirthInput").pressEnter();
+        $(".react-datepicker__year-select").$(byText("2013")).click();
+        $(".react-datepicker__month-select").$(byText("March")).click();
+        $(".react-datepicker__month").$(byText("3")).click();
         $("#subjectsInput").setValue("civics").pressEnter();
         $("#hobbiesWrapper").$(byText("Reading")).click();
         $("#hobbiesWrapper").$(byText("Music")).click();
@@ -41,7 +43,7 @@ public class DemoQaTests {
         $(".table-responsive").shouldHave(text("a.turcanov@mail.ru"));
         $(".table-responsive").shouldHave(text("Other"));
         $(".table-responsive").shouldHave(text("9283746576"));
-        $(".table-responsive").shouldHave(text("9283746576"));
+        $(".table-responsive").shouldHave(text("03 March,2013"));
         $(".table-responsive").shouldHave(text("Reading, Music"));
         $(".table-responsive").shouldHave(text("pes2.jpg"));
         $(".table-responsive").shouldHave(text("3 Kudeevski street"));
